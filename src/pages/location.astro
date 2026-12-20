@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import village from '../assets/images/location/location-01.jpg';
+import studio from '../assets/images/location/location-02.jpg';
+import { site } from '../data/site';
+const mapsQuery = encodeURIComponent(`${site.name}, ${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}`);
+---
+<Base title="Location" description="Oak Street Recording Studios is in Patchogue, NY, five minutes from the train station, under 90 minutes from Manhattan, with free pickup from the train and MacArthur Airport." image={village}>
+  <section class="wrap">
+    <Image src={village} alt="The Village of Patchogue, New York" widths={[800, 1400, 2000]} sizes="(max-width: 1180px) 100vw, 1180px" loading="eager" class="banner" />
+  </section>
+  <section class="section wrap cols">
+    <div class="prose">
+      <h1>See where we live</h1>
+      <p>Oak Street Recording Studios is perfectly situated just five minutes from the Patchogue train station, making it incredibly convenient for clients traveling from Manhattan, which is less than 90 minutes away, and Brooklyn, which is under an hour away. We're also just 15 minutes from MacArthur Airport for those flying in.</p>
+      <p>Nestled right off Main Street, our studio is surrounded by a vibrant array of restaurants, bars, and entertainment options, including Shand's, which features a Michelin-star chef. Plus, we're close to the beautiful beaches with a ferry to Davis Park on the Atlantic Ocean and just a short drive to the North Shore's renowned wineries.</p>
+      <p>To make your visit even smoother, we offer <strong>complimentary pickup from both the airport and the train station</strong>, ensuring a hassle-free arrival.</p>
+      <p><strong>{site.address.street}, {site.address.city}, {site.address.state} {site.address.zip}</strong><br />
+        <a class="link-arrow" href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`} target="_blank" rel="noopener">Get directions</a></p>
+    </div>
+    <Image src={studio} alt="Oak Street Recording Studios" widths={[500, 900]} sizes="(max-width: 800px) 100vw, 40vw" />
+  </section>
+</Base>
+<style>
+  .banner { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+  .cols { display: grid; grid-template-columns: 3fr 2fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+</style>

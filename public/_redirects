@@ -1,0 +1,20 @@
+# Old Squarespace addresses -> new pages (301 = permanent, keeps Google rankings)
+/home                                   /                              301
+/gear-2                                 /gear                          301
+/microphones                            /gear/microphones              301
+/preamps                                /gear/preamps                  301
+/keyboards                              /gear/keyboards                301
+/outboard-gear                          /gear/outboard                 301
+/amps                                   /gear/amps                     301
+/otari                                  /gear/otari                    301
+/ampex                                  /gear/ampex                    301
+/reverbophone                           /gear/reverbophone             301
+/the-studios                            /studios                       301
+/the-studios/project-two-ky966-6xlxj    /studios/live-room             301
+/the-studios/project-three-sng7y-emzg4  /studios/control-room          301
+/the-studios/project-five-748cx-r6ydr   /studios/workshop              301
+/the-studios/project-one-f5w4d-apkf2    /studios/living-room           301
+/oak-street-sweatshirt                  /shop                          301
+/oak-street-sweatshirt/p/*              /shop/oak-street-sweatshirt    301
+/cart                                   /shop                          301
+/applyhere                              /                              301

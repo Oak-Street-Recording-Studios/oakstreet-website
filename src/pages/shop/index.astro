@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+const products = (await getCollection('products')).filter((p) => p.data.available).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Marketplace" description="Official Oak Street Recording Studios merch.">
+  <section class="section wrap">
+    <h1>Oak Street Marketplace</h1>
+    <ul class="grid">
+      {products.map((p) => (
+        <li>
+          <a href={`/shop/${p.id}`}>
+            <Image src={p.data.photos[0].src} alt={p.data.photos[0].alt} widths={[400, 800]} sizes="(max-width: 700px) 100vw, 360px" />
+            <span class="name">{p.data.name}</span>
+            <span class="price">${p.data.price.toFixed(2)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+<style>
+  .grid { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px; }
+  .grid a { display: grid; gap: 8px; text-decoration: none; color: var(--ink); }
+  .grid img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--card); }
+  .name { font-family: var(--display); font-size: 1.25rem; }
+  .grid a:hover .name { color: var(--green); text-decoration: underline; }
+</style>

@@ -1,0 +1,86 @@
+/* Oak Street brand: cream paper, deep studio green, Manrope headings, Nunito Sans body. */
+:root {
+  --paper: #f9f0da;
+  --paper-2: #f0e4c6;
+  --card: #ffffff;
+  --ink: #1b211b;
+  --ink-soft: #4e554b;
+  --rule: #ddcfab;
+  --green: #1f3d1f;
+  --sage: #5d6e4f;
+  --amber: #a8752a;
+  --on-green: #f9f0da;
+  --display: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wrap: 1180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--green); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  text-wrap: balance;
+  margin: 0 0 0.5em;
+  color: var(--ink);
+}
+h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
+h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+p { margin: 0 0 1em; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
+.section { padding-block: clamp(56px, 8vw, 104px); }
+.prose { max-width: 70ch; }
+.prose strong { font-weight: 700; color: var(--green); }
+.prose ul { padding-left: 1.2em; }
+
+.btn {
+  display: inline-block;
+  background: var(--green);
+  color: var(--on-green);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.9em 1.6em;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.btn:hover { background: var(--sage); }
+.btn[aria-disabled='true'] { background: var(--rule); color: var(--ink-soft); cursor: not-allowed; }
+.link-arrow { font-family: var(--display); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.photo-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--card); }
+.photo-grid.contain img { object-fit: contain; padding: 12px; }
+
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

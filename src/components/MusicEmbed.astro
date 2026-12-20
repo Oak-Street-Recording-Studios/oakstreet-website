@@ -1,0 +1,50 @@
+---
+// Turns a Spotify, YouTube, SoundCloud or Bandcamp link into an embedded player.
+// Bandcamp needs the embed link from Bandcamp's Share/Embed button (it contains "EmbeddedPlayer").
+interface Props {
+  url: string;
+  title: string;
+}
+const { url, title } = Astro.props;
+
+function toEmbed(raw: string): { src: string; height: number } | null {
+  let u: URL;
+  try { u = new URL(raw); } catch { return null; }
+  const host = u.hostname.replace(/^www\./, '');
+  if (host === 'open.spotify.com') {
+    const [, type, id] = u.pathname.split('/');
+    if (!type || !id) return null;
+    return { src: `https://open.spotify.com/embed/${type}/${id}`, height: type === 'track' ? 152 : 352 };
+  }
+  if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtu.be') {
+    const id = host === 'youtu.be' ? u.pathname.slice(1) : u.searchParams.get('v') ?? u.pathname.split('/').pop();
+    return id ? { src: `https://www.youtube-nocookie.com/embed/${id}`, height: 0 } : null;
+  }
+  if (host === 'soundcloud.com') {
+    return { src: `https://w.soundcloud.com/player/?url=${encodeURIComponent(raw)}&color=%231f3d1f&visual=true`, height: 300 };
+  }
+  if (host === 'bandcamp.com' && u.pathname.includes('EmbeddedPlayer')) {
+    return { src: raw, height: 470 };
+  }
+  return null;
+}
+const embed = toEmbed(url);
+---
+{embed ? (
+  <div class:list={['embed', { video: embed.height === 0 }]}>
+    <iframe
+      src={embed.src}
+      title={title}
+      loading="lazy"
+      height={embed.height || undefined}
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </div>
+) : (
+  <p><a href={url} target="_blank" rel="noopener">Listen to {title}</a></p>
+)}
+<style>
+  .embed iframe { width: 100%; border: 0; border-radius: 12px; display: block; }
+  .embed.video iframe { aspect-ratio: 16 / 9; height: auto; }
+</style>

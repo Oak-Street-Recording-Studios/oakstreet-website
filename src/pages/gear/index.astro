@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import hero from '../../assets/images/gear/gear-01.jpg';
+const gear = (await getCollection('gear')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Our Gear" description="Vintage and boutique microphones, preamps, rare keyboards, restored amps, Otari and Ampex tape machines, and Long Island's only Reverbophone." image={hero}>
+  <section class="wrap intro">
+    <Image src={hero} alt="Gear at Oak Street Recording Studios" widths={[800, 1400, 2000]} sizes="(max-width: 1180px) 100vw, 1180px" loading="eager" />
+    <p>From vintage preamps, to high-end microphones, to rare keyboards, we are outfitted with a curated collection of analog and digital gear to inspire every session.</p>
+  </section>
+  <section class="section wrap">
+    <h1>Our Gear</h1>
+    <ul class="list">
+      {gear.map((g) => (
+        <li>
+          <a href={`/gear/${g.id}`} tabindex="-1" aria-hidden="true">
+            <Image src={g.data.thumbnail} alt="" widths={[400, 800]} sizes="(max-width: 700px) 100vw, 360px" />
+          </a>
+          <div>
+            <h2>{g.data.title}</h2>
+            <p>{g.data.summary}</p>
+            <a class="link-arrow" href={`/gear/${g.id}`}>{g.data.linkText}</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+<style>
+  .intro img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+  .intro p { font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.9rem); line-height: 1.35; max-width: 40ch; margin: 40px 0 0; color: var(--green); }
+  .list { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 56px; }
+  .list li { display: grid; grid-template-columns: 360px 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .list img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  @media (max-width: 760px) { .list li { grid-template-columns: 1fr; } }
+</style>

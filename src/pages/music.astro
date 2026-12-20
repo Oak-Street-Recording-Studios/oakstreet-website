@@ -1,0 +1,32 @@
+---
+// "Recorded at Oak Street" page. Add players by adding entries to src/content/music.json.
+// Once there is at least one entry, add { label: 'Music', href: '/music' } to the menu in src/data/site.ts.
+import Base from '../layouts/Base.astro';
+import MusicEmbed from '../components/MusicEmbed.astro';
+import { getCollection } from 'astro:content';
+const tracks = await getCollection('music');
+---
+<Base title="Recorded at Oak Street" description="Music recorded at Oak Street Recording Studios in Patchogue, NY.">
+  <section class="section wrap">
+    <h1>Recorded at Oak Street</h1>
+    {tracks.length === 0 ? (
+      <p>New music is on the way. Check back soon.</p>
+    ) : (
+      <div class="players">
+        {tracks.map((t) => (
+          <article>
+            <h2>{t.data.title}</h2>
+            <p class="artist">{t.data.artist}</p>
+            {t.data.note && <p>{t.data.note}</p>}
+            <MusicEmbed url={t.data.url} title={`${t.data.title} by ${t.data.artist}`} />
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+</Base>
+<style>
+  .players { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 40px; margin-top: 32px; }
+  h2 { font-size: 1.4rem; margin: 0; }
+  .artist { color: var(--ink-soft); margin: 4px 0 12px; }
+</style>
