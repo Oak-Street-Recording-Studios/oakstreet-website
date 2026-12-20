@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const gear = await getCollection('gear');
+  return gear.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const { Content } = await render(item);
+const hasBody = item.body && item.body.trim().length > 0;
+// Product shots on white backgrounds look best uncropped.
+const contain = ['microphones', 'preamps', 'outboard'].includes(item.id);
+---
+<Base title={item.data.title} description={item.data.summary} image={item.data.thumbnail}>
+  <section class="section wrap">
+    {hasBody ? <div class="prose"><Content /></div> : <h1>{item.data.title}</h1>}
+    <Gallery photos={item.data.photos} contain={contain} />
+    <p class="back"><a class="link-arrow" href="/gear">All gear</a></p>
+  </section>
+</Base>
+<style>
+  .prose { margin-bottom: 48px; }
+  .prose :global(h1) { margin-bottom: 0.6em; }
+  .back { margin-top: 48px; }
+</style>

@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+interface Props {
+  photos: { src: ImageMetadata; alt: string }[];
+  contain?: boolean;
+}
+const { photos, contain = false } = Astro.props;
+---
+{photos.length > 0 && (
+  <div class:list={['photo-grid', { contain }]}>
+    {photos.map((p) => (
+      <a href={p.src.src} target="_blank" rel="noopener" aria-label={`Open full size: ${p.alt}`}>
+        <Image src={p.src} alt={p.alt} widths={[400, 800]} sizes="(max-width: 600px) 100vw, 380px" />
+      </a>
+    ))}
+  </div>
+)}

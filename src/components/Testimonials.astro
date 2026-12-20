@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+const items = (await getCollection('testimonials')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(items.map(async (t) => ({ t, Content: (await render(t)).Content })));
+---
+{items.length > 0 && (
+  <section class="section testimonials" aria-labelledby="testimonials-h">
+    <div class="wrap">
+      <h2 id="testimonials-h">What they have to say</h2>
+      <div class="cards">
+        {rendered.map(({ t, Content }) => (
+          <figure class="card">
+            {t.data.photo && <Image src={t.data.photo} alt={t.data.photoAlt} width={160} height={160} class="avatar" />}
+            <blockquote><Content /></blockquote>
+            <figcaption>{t.data.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 32px; }
+  .card { margin: 0; background: var(--card); padding: 40px 32px; text-align: center; display: grid; justify-items: center; gap: 16px; }
+  .avatar { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+  blockquote { margin: 0; font-family: var(--display); font-size: 1.3rem; line-height: 1.35; color: var(--green); }
+  blockquote :global(p) { margin: 0; }
+  blockquote :global(p)::before { content: '\201C'; }
+  blockquote :global(p)::after { content: '\201D'; }
+  figcaption { font-size: 0.95rem; }
+</style>

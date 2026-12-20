@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const products = (await getCollection('products')).filter((p) => p.data.available);
+  return products.map((product) => ({ params: { slug: product.id }, props: { product } }));
+}
+const { product } = Astro.props;
+const { Content } = await render(product);
+const d = product.data;
+const allSoldOut = d.sizes.length > 0 && d.sizes.every((s) => d.soldOut.includes(s));
+const orderEmail = `mailto:${site.email}?subject=${encodeURIComponent(`Order: ${d.name}`)}&body=${encodeURIComponent('Hi! I would like to order the ' + d.name + '. Size: ')}`;
+---
+<Base title={d.name} description={d.description} image={d.photos[0].src}>
+  <section class="section wrap product">
+    <div class="photos">
+      {d.photos.map((p, i) => (
+        <Image src={p.src} alt={p.alt} widths={[500, 900, 1200]} sizes="(max-width: 800px) 100vw, 50vw" loading={i === 0 ? 'eager' : 'lazy'} />
+      ))}
+    </div>
+    <div>
+      <p class="crumb"><a href="/shop">Oak Street Marketplace</a></p>
+      <h1>{d.name}</h1>
+      <p class="price">${d.price.toFixed(2)}</p>
+      {d.sizes.length > 0 && (
+        <p class="sizes">Sizes: {d.sizes.map((s) => (
+          <span class:list={['size', { out: d.soldOut.includes(s) }]}>{s}{d.soldOut.includes(s) && ' (sold out)'}</span>
+        ))}</p>
+      )}
+      {allSoldOut ? (
+        <span class="btn" aria-disabled="true">Sold out</span>
+      ) : d.stripeLink ? (
+        <a class="btn" href={d.stripeLink}>Buy now</a>
+      ) : (
+        <a class="btn" href={orderEmail}>Email to order</a>
+      )}
+      {d.stripeLink && <p class="note">You'll pick your size and enter shipping details on the secure Stripe checkout page.</p>}
+      <div class="prose"><Content /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .product { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+  .photos { display: grid; gap: 16px; }
+  .photos img { width: 100%; background: var(--card); }
+  .crumb { font-size: 0.9rem; }
+  .price { font-family: var(--display); font-size: 1.5rem; color: var(--green); }
+  .sizes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .size { border: 1px solid var(--rule); background: var(--card); padding: 4px 12px; border-radius: 999px; font-size: 0.9rem; }
+  .size.out { text-decoration: line-through; color: var(--ink-soft); }
+  .note { font-size: 0.9rem; color: var(--ink-soft); margin-top: 12px; }
+  .prose { margin-top: 32px; }
+  @media (max-width: 800px) { .product { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const rooms = (await getCollection('rooms')).filter((r) => r.data.page).sort((a, b) => a.data.order - b.data.order);
+  return rooms.map((room, i) => ({
+    params: { slug: room.id },
+    props: { room, prev: rooms[i - 1], next: rooms[i + 1] },
+  }));
+}
+const { room, prev, next } = Astro.props;
+const { Content } = await render(room);
+---
+<Base title={room.data.title} description={room.data.summary} image={room.data.cover}>
+  <section class="section wrap">
+    <h1>{room.data.heading}</h1>
+    <div class="prose"><Content /></div>
+    <Gallery photos={room.data.photos} />
+    <nav class="pager" aria-label="Other rooms">
+      {prev ? <a href={`/studios/${prev.id}`}>Previous: {prev.data.title}</a> : <span />}
+      {next ? <a href={`/studios/${next.id}`}>Next: {next.data.title}</a> : <a href="/studios">All rooms</a>}
+    </nav>
+  </section>
+</Base>
+<style>
+  .pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; font-family: var(--display); font-weight: 600; }
+  .prose { margin-bottom: 40px; }
+</style>

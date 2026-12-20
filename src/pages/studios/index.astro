@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+const rooms = (await getCollection('rooms')).sort((a, b) => a.data.order - b.data.order);
+const withCovers = rooms.filter((r) => r.data.cover && r.data.page);
+---
+<Base title="The Studios" description="Five distinct creative spaces at Oak Street Recording Studios in Patchogue, NY: Live Room, Control Room, Artist's Workshop, Living Room and Vocal Booth.">
+  <section class="section wrap">
+    <h1>The Studios</h1>
+    <p class="lede">Oak Street Recording Studios features five distinct creative spaces designed for professional sound and artistic freedom.</p>
+    <div class="prose">
+      {rooms.map((r) => (
+        <p>
+          {r.data.page ? <a href={`/studios/${r.id}`}><strong>{r.data.title}</strong></a> : <strong>{r.data.title}</strong>}
+          {' '}{r.data.summary}
+        </p>
+      ))}
+    </div>
+  </section>
+  <section class="wrap rooms">
+    {withCovers.map((r) => (
+      <a href={`/studios/${r.id}`} class="room">
+        <Image src={r.data.cover!} alt={r.data.coverAlt} widths={[500, 900]} sizes="(max-width: 700px) 100vw, 50vw" />
+        <span>{r.data.title}</span>
+      </a>
+    ))}
+  </section>
+</Base>
+<style>
+  .lede { font-size: 1.25rem; color: var(--ink-soft); max-width: 60ch; }
+  .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; padding-bottom: 80px; }
+  .room { display: grid; gap: 12px; text-decoration: none; color: var(--ink); }
+  .room img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .room span { font-family: var(--display); font-size: 1.4rem; }
+  .room:hover span { color: var(--green); text-decoration: underline; }
+</style>

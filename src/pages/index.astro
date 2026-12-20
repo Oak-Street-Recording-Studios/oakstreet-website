@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import Testimonials from '../components/Testimonials.astro';
+import ContactForm from '../components/ContactForm.astro';
+import hero from '../assets/images/home/home-01.jpg';
+import amps from '../assets/images/home/home-02.jpg';
+import who from '../assets/images/about/about-01.jpg';
+---
+<Base image={hero}>
+  <section class="wrap hero">
+    <Image src={hero} alt="Yamaha grand piano and Tiffany lamp in the Oak Street Live Room" widths={[800, 1400, 2000]} sizes="(max-width: 1180px) 100vw, 1180px" loading="eager" />
+    <h1><span>A Home for Harmony</span></h1>
+  </section>
+
+  <section class="section wrap split">
+    <Image src={amps} alt="Vintage Fender and Ampeg amplifiers at Oak Street" widths={[600, 1000]} sizes="(max-width: 800px) 100vw, 50vw" />
+    <div>
+      <h2>It happened at Oak Street</h2>
+      <p>Designed with both vintage soul and modern precision, our studio is home to a stunning collection of classic instruments, analog gear, and cutting-edge recording technology. Whether you're laying down your first demo or tracking a full-length album, Oak Street offers a warm, inspiring space where sound and story come to life. We're committed to supporting emerging talent and giving every artist the tools and environment to make their best work.</p>
+      <p><a class="link-arrow" href="/studios">Tour the studios</a></p>
+    </div>
+  </section>
+
+  <section class="section wrap split reverse">
+    <Image src={who} alt="Inside Oak Street Recording Studios" widths={[600, 1000]} sizes="(max-width: 800px) 100vw, 50vw" />
+    <div>
+      <h2>Who we are</h2>
+      <p><strong>Oak Street Recording Studios</strong> was founded by a serial entrepreneur and a talented singer-songwriter with a shared passion for supporting emerging and independent artists. Our goal is to create a "home for harmony": a studio that feels as inviting and creative as it is professional.</p>
+      <p><a class="link-arrow" href="/about">More about us</a></p>
+    </div>
+  </section>
+
+  <Testimonials />
+
+  <section class="section wrap split contact" id="contact">
+    <div>
+      <h2>Contact Us</h2>
+      <p>Interested in working together? Fill out some info and we will be in touch shortly. We can't wait to hear from you!</p>
+    </div>
+    <ContactForm />
+  </section>
+</Base>
+<style>
+  .hero { position: relative; }
+  .hero img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .hero h1 { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--on-green); text-align: center; padding: 16px; }
+  .hero h1 span { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 4px; text-underline-offset: 10px; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .split img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .reverse img { order: 2; }
+  .contact { align-items: start; }
+  @media (max-width: 800px) { .split { grid-template-columns: 1fr; } .reverse img { order: 0; } }
+</style>

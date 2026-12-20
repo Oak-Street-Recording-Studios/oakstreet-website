@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import photo from '../assets/images/about/about-01.jpg';
+---
+<Base title="About Us" image={photo}>
+  <section class="section wrap about">
+    <Image src={photo} alt="Inside Oak Street Recording Studios" widths={[600, 1000, 1400]} sizes="(max-width: 800px) 100vw, 50vw" loading="eager" />
+    <div class="prose">
+      <h1>Who we are</h1>
+      <p><strong>Oak Street Recording Studios</strong> was founded by a serial entrepreneur and a talented singer-songwriter with a shared passion for supporting emerging and independent artists. Located in the heart of Patchogue, NY, the studio is led by a team of musicians, engineers, and creative directors committed to fostering inspiration, collaboration, and exceptional sound. Our goal is to create a <strong>"home for harmony"</strong>: a studio that feels as inviting and creative as it is professional. Unlike many traditional studios that can feel cold or intimidating, Oak Street offers a warm, relaxed environment where artists can feel at ease, take creative risks, and bring their best work to life.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .about img { width: 100%; }
+  @media (max-width: 800px) { .about { grid-template-columns: 1fr; } }
+</style>
