@@ -22,9 +22,3 @@ photos:
 # Microphones
 
 At Oak Street Recording Studios, we offer a curated selection of vintage, modern, and boutique microphones for every recording scenario, from intimate vocals to full ensemble tracking.
-
-**Tube and condenser:** BeesNeez Tribute (U47), BeesNeez B67-269 V.2 (U67), BeesNeez Tribute 2 (ELA M251), BeesNeez BC12A FET (C414) and a pair of BeesNeez Lulu (KM54) small diaphragm condensers.
-
-**Ribbon:** Coles 4038 and RCA 77D.
-
-**Dynamic:** Sennheiser MD 441-U, Electro-Voice RE20, Electro-Voice 666, Electro-Voice 635A, Shure 545 Unidyne III, Shure SM57 and Shure SM58.
