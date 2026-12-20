@@ -13,7 +13,7 @@ const gear = defineCollection({
       linkText: z.string(),
       thumbnail: image(),
       thumbnailAlt: z.string(),
-      photos: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      photos: z.array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() })).default([]),
     }),
 });
 
